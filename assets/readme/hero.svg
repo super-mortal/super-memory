@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">super-memory：让下一个会话记得当初为什么这么定</title>
+  <desc id="heroDesc">左侧是技能名称与一句话说明；右侧是项目根下 .super-memory/MEMORY.md 的真实索引片段，三条带日期的决策，最新在上。</desc>
+
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="14" fill="#11141A" stroke="#262B33" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="14" fill="url(#grid)"/>
+
+  <!-- 左：标题区，垂直居中 -->
+  <text x="64" y="92" font-family="ui-monospace, SFMono-Regular, Consolas, monospace"
+        font-size="17" letter-spacing="2.4" fill="#7AA2F7">PROJECT MEMORY</text>
+
+  <text x="62" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="54" font-weight="700" fill="#E9EBEF">super-memory</text>
+
+  <text x="64" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="23" fill="#C3C9D4">让下一个会话记得当初为什么这么定</text>
+
+  <line x1="64" y1="234" x2="316" y2="234" stroke="#262B33" stroke-width="1"/>
+
+  <text x="64" y="264" font-family="ui-monospace, SFMono-Regular, Consolas, monospace"
+        font-size="17" fill="#8B93A1">Python 3.10+ · 无依赖 · 数据留在本机</text>
+
+  <!-- 右：真实索引片段 -->
+  <rect x="612" y="48" width="524" height="264" rx="12" fill="#171B22" stroke="#262B33" stroke-width="1"/>
+
+  <circle cx="640" cy="78" r="4" fill="#4A5260"/>
+  <circle cx="656" cy="78" r="4" fill="#4A5260"/>
+  <circle cx="672" cy="78" r="4" fill="#4A5260"/>
+  <text x="700" y="84" font-family="ui-monospace, SFMono-Regular, Consolas, monospace"
+        font-size="17" fill="#8B93A1">.super-memory/MEMORY.md</text>
+
+  <line x1="612" y1="100" x2="1136" y2="100" stroke="#262B33" stroke-width="1"/>
+
+  <line x1="646" y1="116" x2="646" y2="280" stroke="#2E3540" stroke-width="1"/>
+
+  <circle cx="646" cy="126" r="5" fill="#7AA2F7"/>
+  <text x="668" y="132" font-family="ui-monospace, SFMono-Regular, Consolas, monospace"
+        font-size="18" fill="#7AA2F7">2026-12-03</text>
+  <text x="668" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="20" fill="#E9EBEF">错误处理统一 try/catch，不用 .catch()</text>
+
+  <circle cx="646" cy="192" r="5" fill="#171B22" stroke="#3A4150" stroke-width="1.5"/>
+  <text x="668" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace"
+        font-size="18" fill="#8B93A1">2026-12-01</text>
+  <text x="668" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="20" fill="#B7BECA">预发用 deploy.sh 直推，不用 Argo CD</text>
+
+  <circle cx="646" cy="258" r="5" fill="#171B22" stroke="#3A4150" stroke-width="1.5"/>
+  <text x="668" y="264" font-family="ui-monospace, SFMono-Regular, Consolas, monospace"
+        font-size="18" fill="#8B93A1">2026-11-28</text>
+  <text x="668" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif"
+        font-size="20" fill="#B7BECA">接口时间统一 UTC，只在展示层转</text>
+</svg>

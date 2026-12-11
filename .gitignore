@@ -1,0 +1,28 @@
+# 字节码与缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+
+# 打包产物
+*.skill
+
+# 技能根下的记忆与过程产物
+/.super-memory/
+/.super-mortal/
+
+# 评估数据与运行产物只在作者本机保留：仓库即分发渠道，不随仓库分发
+/evals/
