@@ -3,6 +3,7 @@
 只依赖标准库；每个用例在独立临时目录里跑真实命令行。
 """
 
+import datetime
 import os
 import shutil
 import subprocess
@@ -295,8 +296,27 @@ class MemoryScriptTest(unittest.TestCase):
         self.assertEqual(len(journals), 1)
         body = journals[0].read_text(encoding="utf-8")
         self.assertEqual(body.count("\n- "), 2)
+        self.assertTrue(body.index("定位网关 30 秒超时") < body.index("接入支付回调"))
         result = run("check", "--root", str(self.root), cwd=self.root)
         self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_journal_new_entry_sorts_above_older_date(self):
+        today = datetime.date.today()
+        month = today.strftime("%Y-%m")
+        older = "%s-01" % today.strftime("%m")
+        journal = self.root / ".super-memory" / "journal" / ("%s.md" % month)
+        journal.parent.mkdir(parents=True, exist_ok=True)
+        journal.write_text("# %s\n\n- %s 旧条目\n" % (month, older), encoding="utf-8")
+
+        result = run("add", "--root", str(self.root), "--journal", "新条目在上", cwd=self.root)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        body = journal.read_text(encoding="utf-8")
+        lines = body.splitlines()
+        self.assertEqual(lines[0], "# %s" % month)
+        self.assertEqual(lines[1], "")  # 标题后恰好一个空行
+        self.assertTrue(lines[2].endswith("新条目在上"), body)
+        self.assertTrue(lines[3].endswith("旧条目"), body)
+        self.assertEqual(len(lines), 4)  # 条目连续，没有多余空行
 
     def test_check_survives_undecodable_agents_md(self):
         (self.root / "AGENTS.md").write_bytes("项目说明\n".encode("gbk"))

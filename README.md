@@ -57,7 +57,7 @@
 ├── CLAUDE.md                    # 一行 @AGENTS.md
 ├── GEMINI.md                    # 一行 @AGENTS.md
 └── .super-memory/
-    ├── MEMORY.md                # 一行一条事实，最新在上
+    ├── MEMORY.md                # 一句话的结论与教训，最新在上，不记流水
     ├── ENV.md                   # 本机环境：系统、终端、版本、编码约定
     ├── topic/<主题>.md          # 长篇结论与取舍
     └── journal/<YYYY-MM>.md     # 当月流水，只追加

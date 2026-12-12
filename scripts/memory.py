@@ -559,12 +559,24 @@ def cmd_add(args):
         if not entry:
             raise SystemExit("--journal 不能为空。")
         month = stamp[:7]
+        day = stamp[5:]
+        new_line = "- %s %s" % (day, entry)
         target = base / "journal" / ("%s.md" % month)
         if not target.exists():
             write_like(target, "# %s\n\n" % month)
-        body = read_text(target).rstrip("\n")
-        gap = "\n\n" if body.strip() == "# %s" % month else "\n"
-        write_like(target, body + gap + "- %s %s\n" % (stamp[5:], entry))
+        lines = read_text(target).splitlines()
+        # 标题之后恰好留一个空行；条目之间不留空行。
+        if len(lines) <= 1 or lines[1].strip():
+            lines.insert(1, "")
+        entry_re = re.compile(r"^- (\d{2}-\d{2})\s+\S")
+        insert_at = len(lines)
+        for number, line in enumerate(lines):
+            match = entry_re.match(line)
+            if match and match.group(1) <= day:
+                insert_at = number
+                break
+        lines.insert(insert_at, new_line)
+        write_like(target, "\n".join(lines) + "\n")
         out("已追加流水：%s" % target)
         return 0
 
